@@ -119,7 +119,10 @@ export async function checkForUpdate() {
   if (isElectron()) return window.mondiro.update.check();
   const rel = await fetchLatestRelease();
   if (!rel || compareVersions(rel.version, APP_VERSION) <= 0) return { status: 'latest', version: APP_VERSION };
-  return { status: 'available', version: rel.version, notes: rel.notes, apkUrl: rel.apkUrl, url: rel.url };
+  // Tải qua CDN jsDelivr (máy chủ gần VN, nhanh) trước; lỗi thì quay về GitHub
+  const cdn = `https://cdn.jsdelivr.net/gh/${GITHUB_OWNER}/${GITHUB_REPO}@apk-v${rel.version}/MonMoneyTracking.apk`;
+  const apkUrls = [cdn, rel.apkUrl].filter(Boolean);
+  return { status: 'available', version: rel.version, notes: rel.notes, apkUrl: rel.apkUrl, apkUrls, url: rel.url };
 }
 
 // Tải + cài bản mới. Android: plugin native ApkUpdater (tải APK rồi mở trình cài). PC: electron-updater.
@@ -134,12 +137,12 @@ export async function installUpdate(info, onProgress) {
     window.mondiro.update.install();
     return;
   }
-  if (isNativeApp() && info.apkUrl) {
+  if (isNativeApp() && (info.apkUrls?.length || info.apkUrl)) {
     const { registerPlugin } = await import('@capacitor/core');
     const ApkUpdater = registerPlugin('ApkUpdater');
     const sub = await ApkUpdater.addListener('progress', (p) => onProgress && onProgress(p.percent));
     try {
-      await ApkUpdater.downloadAndInstall({ url: info.apkUrl, fileName: `MonMoneyTracking-${info.version}.apk` });
+      await ApkUpdater.downloadAndInstall({ url: info.apkUrl, urls: info.apkUrls || [info.apkUrl], fileName: `MonMoneyTracking-${info.version}.apk` });
     } finally {
       sub.remove();
     }

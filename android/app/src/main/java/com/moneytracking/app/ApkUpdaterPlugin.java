@@ -28,9 +28,17 @@ public class ApkUpdaterPlugin extends Plugin {
 
     @PluginMethod
     public void downloadAndInstall(PluginCall call) {
-        String url = call.getString("url");
+        // Danh sách link tải theo thứ tự ưu tiên (CDN trước, GitHub dự phòng)
+        java.util.List<String> urls = new java.util.ArrayList<>();
+        try {
+            com.getcapacitor.JSArray arr = call.getArray("urls");
+            if (arr != null) for (Object o : arr.toList()) if (o instanceof String && !((String) o).isEmpty()) urls.add((String) o);
+        } catch (Exception ignored) {
+        }
+        String single = call.getString("url");
+        if (single != null && !urls.contains(single)) urls.add(single);
         String fileName = call.getString("fileName", "update.apk");
-        if (url == null) {
+        if (urls.isEmpty()) {
             call.reject("Thiếu đường dẫn tải");
             return;
         }
@@ -50,7 +58,17 @@ public class ApkUpdaterPlugin extends Plugin {
                 if (old != null) for (File f : old) f.delete();
                 File out = new File(dir, fileName);
 
-                HttpURLConnection conn = open(url);
+                HttpURLConnection conn = null;
+                Exception last = null;
+                for (String u : urls) {
+                    try {
+                        conn = open(u);
+                        break;
+                    } catch (Exception e) {
+                        last = e; // link này lỗi -> thử link tiếp theo
+                    }
+                }
+                if (conn == null) throw last != null ? last : new Exception("Không tải được");
                 long total = conn.getContentLengthLong();
                 try (InputStream in = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(out)) {
                     byte[] buf = new byte[64 * 1024];

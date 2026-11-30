@@ -2,6 +2,14 @@
 
 Mỗi bản phát hành có 1 mục `## vX.Y.Z` bên dưới. Khi đẩy lên nhánh main, nội dung mục đúng phiên bản sẽ thành bảng thông báo trên GitHub Releases.
 
+## v2.4.3
+
+**Cập nhật app trên điện thoại nhanh hơn.**
+
+- File cập nhật APK được tải qua mạng phân phối jsDelivr (có máy chủ gần Việt Nam) thay vì tải thẳng từ GitHub.
+- Nếu jsDelivr lỗi, app tự quay về tải từ GitHub như trước.
+- Lưu ý: lần cập nhật lên bản 2.4.3 này vẫn tải theo cách cũ; từ bản sau trở đi mới tải qua đường nhanh.
+
 ## v2.4.2
 
 **Sổ tiết kiệm: nhập ngày nào cũng được, ngày còn lại tự điền.**

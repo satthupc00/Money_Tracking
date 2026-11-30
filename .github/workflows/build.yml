@@ -4,7 +4,7 @@ name: Build & Release
 # Push lên main: tạo bản phát hành vX.Y.Z trên GitHub Releases (app tự cập nhật từ đây).
 on:
   push:
-    branches: ['**']
+    branches: ['**', '!cdn']
   workflow_dispatch:
 
 permissions:
@@ -147,3 +147,25 @@ jobs:
             artifacts/windows/*.exe
             artifacts/windows/*.blockmap
             artifacts/windows/latest.yml
+
+      - name: Đưa APK lên CDN jsDelivr (tải nhanh ở VN)
+        if: steps.meta.outputs.exists != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.meta.outputs.version }}
+          REPO=${{ github.repository }}
+          mkdir cdn && cp artifacts/android/*.apk cdn/MonMoneyTracking.apk
+          cd cdn
+          git init -q && git checkout -q -b cdn
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add MonMoneyTracking.apk
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "APK v$V"
+          git tag "apk-v$V"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git push -q -f "$URL" cdn:refs/heads/cdn
+          git push -q "$URL" "apk-v$V"
+          # làm nóng bộ nhớ đệm CDN để lần tải đầu tiên cũng nhanh
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://cdn.jsdelivr.net/gh/${REPO}@apk-v$V/MonMoneyTracking.apk")
+            echo "jsDelivr: $code"; [ "$code" = "200" ] && break; sleep 10
+          done
