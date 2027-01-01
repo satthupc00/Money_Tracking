@@ -1,5 +1,5 @@
 // Cấu hình chung của app
-export const APP_NAME = 'Mon Money Tracking';
+export const APP_NAME = 'M Money Tracking';
 export const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.0.0';
 
 // Nơi phát hành bản cập nhật (GitHub Releases của repo public)

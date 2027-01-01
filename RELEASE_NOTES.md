@@ -1,6 +1,13 @@
-# Bảng thông báo cập nhật - Mon Money Tracking
+# Bảng thông báo cập nhật - M Money Tracking
 
 Mỗi bản phát hành có 1 mục `## vX.Y.Z` bên dưới. Khi đẩy lên nhánh main, nội dung mục đúng phiên bản sẽ thành bảng thông báo trên GitHub Releases.
+
+## v2.4.4
+
+**Tên mới: M Money Tracking.**
+
+- Đổi tên app thành M Money Tracking, dữ liệu và cài đặt cũ giữ nguyên.
+- App chỉ kiểm tra bản mới khi bạn bấm nút kiểm tra cập nhật, không tự hiện thông báo.
 
 ## v2.4.3
 

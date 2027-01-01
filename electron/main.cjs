@@ -1,9 +1,11 @@
-// Mon Money Tracking - bản PC (Electron, Windows)
+// M Money Tracking - bản PC (Electron, Windows)
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+// Giữ thư mục dữ liệu từ trước khi đổi tên app, để không mất cài đặt và dữ liệu cũ (KEEP-OLD)
+app.setPath('userData', require('path').join(app.getPath('appData'), 'Mon Money Tracking')); // KEEP-OLD
 const path = require('path');
 const fs = require('fs');
 
-const APP_TITLE = 'Mon Money Tracking';
+const APP_TITLE = 'M Money Tracking';
 const HEADER_H = 58;
 let win = null;
 

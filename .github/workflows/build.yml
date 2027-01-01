@@ -139,7 +139,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.meta.outputs.version }}
-          name: Mon Money Tracking v${{ steps.meta.outputs.version }}
+          name: M Money Tracking v${{ steps.meta.outputs.version }}
           body_path: notes.md
           make_latest: true
           files: |

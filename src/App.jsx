@@ -380,10 +380,6 @@ export default function App() {
     },
     [showToast]
   );
-  useEffect(() => {
-    const t = setTimeout(() => runCheck(false), 2500);
-    return () => clearTimeout(t);
-  }, [runCheck]);
   const doUpdate = async () => {
     const info = update;
     setUpdate({ ...info, status: 'downloading', progress: 0 });
@@ -464,7 +460,7 @@ export default function App() {
         const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
         const { Share } = await import('@capacitor/share');
         const w = await Filesystem.writeFile({ path: filename, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
-        await Share.share({ title: 'Sao lưu Mon Money Tracking', url: w.uri });
+        await Share.share({ title: 'Sao lưu M Money Tracking', url: w.uri });
         return { type: 'success', text: 'Chọn nơi lưu file (Drive, Files, email…)' };
       } catch (e) {
         return { type: 'error', text: 'Xuất file lỗi: ' + (e && e.message ? e.message : String(e)) };
@@ -752,7 +748,7 @@ export default function App() {
             <Logo className="brand-icon" />
             <div className="brand-name">
               <span>
-                <span className="m">Mon</span> <span className="a">Money Tracking</span>
+                <span className="m">M</span> <span className="a">Money Tracking</span>
               </span>
               {update.status === 'latest' && <span className="latest">latest</span>}
             </div>

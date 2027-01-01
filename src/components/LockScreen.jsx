@@ -10,7 +10,7 @@ function Brand() {
     <>
       <Logo className="logo" />
       <div className="nm">
-        <span className="m">Mon</span> Money Tracking
+        <span className="m">M</span> Money Tracking
       </div>
     </>
   );
@@ -67,7 +67,7 @@ export default function LockScreen({ pc, mode, lockHash, pinLength, biometricEna
         setPinMode(true); // máy không có / chưa cài vân tay -> dùng PIN
         return;
       }
-      await NativeBiometric.verifyIdentity({ reason: 'Mở khoá Mon Money Tracking', title: 'Mở khoá', subtitle: 'Dùng vân tay của bạn', description: '' });
+      await NativeBiometric.verifyIdentity({ reason: 'Mở khoá M Money Tracking', title: 'Mở khoá', subtitle: 'Dùng vân tay của bạn', description: '' });
       leave();
     } catch (e) {
       /* huỷ hoặc không nhận -> vẫn ở màn vân tay, chạm để thử lại hoặc chọn "Dùng mã PIN" */

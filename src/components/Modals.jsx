@@ -622,7 +622,7 @@ export function SettingsModal(props) {
           <div className="t">Phiên bản</div>
           <div className="row">
             <span style={{ flex: 1 }} className="num">
-              Mon Money Tracking v{version}
+              M Money Tracking v{version}
               <br />
               <span className="muted" style={{ fontSize: 12 }}>{updateText}</span>
             </span>

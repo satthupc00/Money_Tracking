@@ -1,7 +1,7 @@
 {
   "name": "mon-money-tracking",
   "private": true,
-  "version": "2.4.3",
+  "version": "2.4.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -35,13 +35,13 @@
     "vite": "^5.2.0",
     "vite-plugin-singlefile": "^2.3.4"
   },
-  "productName": "Mon Money Tracking",
-  "description": "Mon Money Tracking - theo dõi tài sản theo tháng",
+  "productName": "M Money Tracking",
+  "description": "M Money Tracking - theo dõi tài sản theo tháng",
   "author": "Mondiro",
   "main": "electron-dist/main.cjs",
   "build": {
     "appId": "com.mondiro.moneytracking",
-    "productName": "Mon Money Tracking",
+    "productName": "M Money Tracking",
     "artifactName": "MonMoneyTracking-Setup-${version}.${ext}",
     "directories": {
       "output": "release",
@@ -63,13 +63,14 @@
           ]
         }
       ],
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "executableName": "Mon Money Tracking"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "shortcutName": "Mon Money Tracking",
-      "uninstallDisplayName": "Mon Money Tracking"
+      "shortcutName": "M Money Tracking",
+      "uninstallDisplayName": "M Money Tracking"
     },
     "publish": [
       {
