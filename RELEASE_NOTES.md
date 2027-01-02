@@ -2,6 +2,12 @@
 
 Mỗi bản phát hành có 1 mục `## vX.Y.Z` bên dưới. Khi đẩy lên nhánh main, nội dung mục đúng phiên bản sẽ thành bảng thông báo trên GitHub Releases.
 
+## v2.4.5
+
+**Gõ tên trong Start Menu là tìm ra app.**
+
+- Tự tạo lại shortcut trong Start Menu nếu bị mất, để gõ tên app là tìm ra.
+
 ## v2.4.4
 
 **Tên mới: M Money Tracking.**
